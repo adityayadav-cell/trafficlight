@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Traffic Signal System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f4f8;
+            text-align: center;
+            margin: 0;
+        }
+
+        h1 {
+            background-color: #1d3557;
+            color: white;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .box {
+            background-color: white;
+            width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .option {
+            text-align: left;
+            margin: 15px;
+            font-size: 18px;
+        }
+
+        input {
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #1d3557;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #457b9d;
+        }
+
+        /* Traffic Light */
+
+        .traffic-light {
+            background-color: #222;
+            width: 100px;
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 20px;
+        }
+
+        .light {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 10px auto;
+            background-color: #555;
+        }
+
+        #red {
+            background-color: #555;
+        }
+
+        #yellow {
+            background-color: #555;
+        }
+
+        #green {
+            background-color: #555;
+        }
+
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .logic {
+            background-color: #f1faee;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚦 Smart Traffic Signal System</h1>
+
+    <div class="box">
+
+        <h2>Traffic Conditions</h2>
+
+        <div class="option">
+            <input type="checkbox" id="emergency">
+            Emergency Vehicle Detected
+        </div>
+
+        <div class="option">
+            <input type="checkbox" id="heavy">
+            Heavy Traffic
+        </div>
+
+        <div class="option">
+            <input type="checkbox" id="pedestrian">
+            Pedestrian Waiting
+        </div>
+
+        <div class="option">
+            <input type="checkbox" id="accident">
+            Accident Reported
+        </div>
+
+        <div class="option">
+            <input type="checkbox" id="maintenance">
+            Road Under Maintenance
+        </div>
+
+        <button onclick="checkSignal()">Check Signal</button>
+
+        <!-- Traffic Light -->
+
+        <div class="traffic-light">
+
+            <div class="light" id="red"></div>
+
+            <div class="light" id="yellow"></div>
+
+            <div class="light" id="green"></div>
+
+        </div>
+
+        <div id="result">
+            Signal Status: WAITING
+        </div>
+
+        <!-- Logic -->
+
+        <div class="logic">
+
+            <h3>Logic Used</h3>
+
+            <p>
+                If accident is reported OR road is under maintenance
+                → RED
+            </p>
+
+            <p>
+                If emergency vehicle is detected
+                → GREEN
+            </p>
+
+            <p>
+                If heavy traffic is present
+                → GREEN
+            </p>
+
+            <p>
+                Otherwise → YELLOW
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function checkSignal() {
+
+            var emergency = document.getElementById("emergency").checked;
+            var heavy = document.getElementById("heavy").checked;
+            var pedestrian = document.getElementById("pedestrian").checked;
+            var accident = document.getElementById("accident").checked;
+            var maintenance = document.getElementById("maintenance").checked;
+
+            var red = document.getElementById("red");
+            var yellow = document.getElementById("yellow");
+            var green = document.getElementById("green");
+
+            var result = document.getElementById("result");
+
+            // First turn off all lights
+
+            red.style.backgroundColor = "#555";
+            yellow.style.backgroundColor = "#555";
+            green.style.backgroundColor = "#555";
+
+            // Rule 1: Accident or maintenance means RED
+
+            if (accident == true || maintenance == true) {
+
+                red.style.backgroundColor = "red";
+
+                result.innerHTML = "Signal Status: RED";
+
+            }
+
+            // Rule 2: Emergency vehicle means GREEN
+
+            else if (emergency == true) {
+
+                green.style.backgroundColor = "green";
+
+                result.innerHTML = "Signal Status: GREEN";
+
+            }
+
+            // Rule 3: Heavy traffic means GREEN
+
+            else if (heavy == true) {
+
+                green.style.backgroundColor = "green";
+
+                result.innerHTML = "Signal Status: GREEN";
+
+            }
+
+            // Rule 4: Pedestrian waiting means YELLOW
+
+            else if (pedestrian == true)
+             {
+
+                yellow.style.backgroundColor = "yellow";
+
+                result.innerHTML = "Signal Status: YELLOW";
+
+            }
+
+            // Rule 5: No special condition
+
+            else {
+
+                yellow.style.backgroundColor = "yellow";
+
+                result.innerHTML = "Signal Status: YELLOW";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
